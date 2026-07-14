@@ -1,0 +1,65 @@
+{
+"_comment": "Registry of LuatVietnam source types for the unified legal database. Only 'legal_document' is currently implemented; the others document planned fields so the pipeline can grow without being treated as a single-document parser.",
+
+"legal_document": {
+"status": "implemented",
+"description": "Vietnamese legal normative/administrative document pages from LuatVietnam (văn bản pháp luật).",
+"required_common_fields": ["source_url", "title", "content_access_status"],
+"required_metadata_fields": [
+"document_number",
+"legal_doc_type",
+"issuing_authority",
+"issued_date",
+"field"
+],
+"optional_metadata_fields": [
+"effective_date",
+"expired_date",
+"status",
+"status_normalized",
+"signer",
+"field_normalized",
+"attachments"
+]
+},
+
+"standard": {
+"status": "planned",
+"description": "Vietnamese standards (tiêu chuẩn) pages from LuatVietnam.",
+"required_common_fields": ["source_url", "title", "content_access_status"],
+"required_metadata_fields": ["standard_number", "issuing_authority", "field"],
+"optional_metadata_fields": ["issued_date", "effective_date", "status", "attachments"]
+},
+
+"technical_regulation": {
+"status": "planned",
+"description": "Vietnamese technical regulations (quy chuẩn kỹ thuật) pages from LuatVietnam.",
+"required_common_fields": ["source_url", "title", "content_access_status"],
+"required_metadata_fields": ["regulation_number", "issuing_authority", "field"],
+"optional_metadata_fields": ["issued_date", "effective_date", "status", "attachments"]
+},
+
+"legal_qna": {
+"status": "planned",
+"description": "Legal questions and answers (hỏi đáp pháp luật) from LuatVietnam.",
+"required_common_fields": ["source_url", "title", "content_text", "content_access_status"],
+"required_metadata_fields": ["question", "answer"],
+"optional_metadata_fields": ["author", "published_date", "field", "related_documents"]
+},
+
+"legal_consulting": {
+"status": "planned",
+"description": "Legal consulting articles (tư vấn luật) from LuatVietnam.",
+"required_common_fields": ["source_url", "title", "content_text", "content_access_status"],
+"required_metadata_fields": ["author", "published_date"],
+"optional_metadata_fields": ["question", "answer", "field", "related_documents"]
+},
+
+"legal_news": {
+"status": "planned",
+"description": "Legal news articles (tin pháp luật) from LuatVietnam.",
+"required_common_fields": ["source_url", "title", "content_text", "published_date", "content_access_status"],
+"required_metadata_fields": ["news_category", "author"],
+"optional_metadata_fields": ["field", "related_documents", "attachments"]
+}
+}

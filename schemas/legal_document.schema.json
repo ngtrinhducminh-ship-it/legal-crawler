@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Unified LuatVietnam Legal Record",
+  "description": "A single legal record collected from LuatVietnam.vn. Common fields apply to every source type; type-specific fields live inside the 'metadata' object. Only 'legal_document' is currently populated; the other source types are planned.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "source_name",
+    "source_type",
+    "source_url",
+    "title",
+    "summary",
+    "content_text",
+    "public_preview_text",
+    "field",
+    "category",
+    "published_date",
+    "crawl_time",
+    "parse_status",
+    "content_access_status",
+    "metadata",
+    "quality"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "Stable id: source_type + '_' + short hash of source_url (e.g. legal_document_a1b2c3d4)."
+    },
+    "source_name": {
+      "type": "string",
+      "description": "Origin site. Currently always 'luatvietnam'.",
+      "default": "luatvietnam"
+    },
+    "source_type": {
+      "type": "string",
+      "description": "Which LuatVietnam content type this record represents.",
+      "enum": [
+        "legal_document",
+        "standard",
+        "technical_regulation",
+        "legal_qna",
+        "legal_consulting",
+        "legal_news",
+        "unknown"
+      ]
+    },
+    "source_url": { "type": "string" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "content_text": {
+      "type": "string",
+      "description": "Public full content. Empty for restricted/summary-only records."
+    },
+    "public_preview_text": {
+      "type": "string",
+      "description": "Publicly visible preview/metadata text when full content is restricted."
+    },
+    "field": {
+      "type": "string",
+      "description": "Legal domain/field (lĩnh vực), e.g. 'thuế - phí - lệ phí'."
+    },
+    "category": {
+      "type": "string",
+      "description": "Coarse category. For legal_document this mirrors legal_doc_type."
+    },
+    "published_date": {
+      "type": "string",
+      "description": "Publication date in YYYY-MM-DD. For legal_document this mirrors issued_date."
+    },
+    "crawl_time": {
+      "type": "string",
+      "description": "ISO timestamp of when the source page was crawled."
+    },
+    "parse_status": {
+      "type": "string",
+      "description": "Parser outcome, e.g. success | partial | restricted | fetch_failed."
+    },
+    "content_access_status": {
+      "type": "string",
+      "description": "public | restricted_or_summary_only | missing | unknown."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Type-specific fields. The populated keys depend on source_type.",
+      "properties": {
+        "document_number": { "type": "string" },
+        "legal_doc_type": { "type": "string" },
+        "issuing_authority": { "type": "string" },
+        "issued_date": { "type": "string" },
+        "effective_date": { "type": "string" },
+        "expired_date": { "type": "string" },
+        "status": { "type": "string" },
+        "status_normalized": { "type": "string" },
+        "signer": { "type": "string" },
+        "field": { "type": "string" },
+        "field_normalized": { "type": "string" },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        },
+
+        "standard_number": { "type": "string", "description": "Planned: for source_type=standard." },
+        "regulation_number": { "type": "string", "description": "Planned: for source_type=technical_regulation." },
+        "question": { "type": "string", "description": "Planned: for source_type=legal_qna." },
+        "answer": { "type": "string", "description": "Planned: for source_type=legal_qna / legal_consulting." },
+        "author": { "type": "string", "description": "Planned: for source_type=legal_news / legal_consulting." },
+        "published_date": { "type": "string", "description": "Planned: explicit publication date for news/consulting." },
+        "news_category": { "type": "string", "description": "Planned: for source_type=legal_news." },
+        "related_documents": {
+          "type": "array",
+          "description": "Planned/optional: related document references.",
+          "items": { "type": "object" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "quality": {
+      "type": "object",
+      "description": "Derived quality signals for this record.",
+      "required": [
+        "content_length",
+        "preview_length",
+        "has_title",
+        "has_content",
+        "has_summary",
+        "has_document_number",
+        "has_issued_date",
+        "is_restricted",
+        "date_order_valid",
+        "missing_common_fields",
+        "missing_metadata_fields"
+      ],
+      "properties": {
+        "content_length": { "type": "integer" },
+        "preview_length": { "type": "integer" },
+        "has_title": { "type": "boolean" },
+        "has_content": { "type": "boolean" },
+        "has_summary": { "type": "boolean" },
+        "has_document_number": { "type": "boolean" },
+        "has_issued_date": { "type": "boolean" },
+        "is_restricted": { "type": "boolean" },
+        "date_order_valid": { "type": "boolean" },
+        "missing_common_fields": { "type": "array", "items": { "type": "string" } },
+        "missing_metadata_fields": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

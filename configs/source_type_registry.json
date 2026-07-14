@@ -1,0 +1,131 @@
+{
+  "legal_document": {
+    "vietnamese_name": "Văn bản pháp luật",
+    "task1_mapping": "Văn bản",
+    "status": "production_implemented",
+    "required_common_fields": [
+      "record_id",
+      "source_name",
+      "source_type",
+      "source_url",
+      "title",
+      "content_text",
+      "parse_status",
+      "content_access_status"
+    ],
+    "required_source_fields": [
+      "document_number",
+      "issued_date",
+      "effective_date",
+      "signer",
+      "field"
+    ],
+    "notes": "Main structured legal document source type."
+  },
+  "legal_news": {
+    "vietnamese_name": "Tin pháp luật",
+    "task1_mapping": "Tin pháp luật",
+    "status": "offline_demo_implemented",
+    "required_common_fields": [
+      "record_id",
+      "source_name",
+      "source_type",
+      "source_url",
+      "title",
+      "content_text",
+      "parse_status",
+      "content_access_status"
+    ],
+    "required_source_fields": [
+      "published_date",
+      "category"
+    ],
+    "notes": "News/article source type tested with locally saved LuatVietnam article HTML."
+  },
+  "standard": {
+    "vietnamese_name": "Tiêu chuẩn Việt Nam",
+    "task1_mapping": "Tiêu chuẩn",
+    "status": "planned",
+    "required_common_fields": [
+      "record_id",
+      "source_name",
+      "source_type",
+      "source_url",
+      "title",
+      "content_text",
+      "parse_status",
+      "content_access_status"
+    ],
+    "required_source_fields": [
+      "standard_number",
+      "issued_date",
+      "effective_date",
+      "field"
+    ],
+    "notes": "Planned source type for standards."
+  },
+  "technical_regulation": {
+    "vietnamese_name": "Quy chuẩn Việt Nam",
+    "task1_mapping": "Quy chuẩn",
+    "status": "planned",
+    "required_common_fields": [
+      "record_id",
+      "source_name",
+      "source_type",
+      "source_url",
+      "title",
+      "content_text",
+      "parse_status",
+      "content_access_status"
+    ],
+    "required_source_fields": [
+      "regulation_number",
+      "issued_date",
+      "effective_date",
+      "field"
+    ],
+    "notes": "Planned source type for technical regulations."
+  },
+  "legal_qna": {
+    "vietnamese_name": "Hỏi đáp pháp luật",
+    "task1_mapping": "Hỏi đáp pháp luật",
+    "status": "planned",
+    "required_common_fields": [
+      "record_id",
+      "source_name",
+      "source_type",
+      "source_url",
+      "title",
+      "content_text",
+      "parse_status",
+      "content_access_status"
+    ],
+    "required_source_fields": [
+      "question",
+      "answer",
+      "category"
+    ],
+    "notes": "Planned source type for question-answer pages."
+  },
+  "legal_consulting": {
+    "vietnamese_name": "Tư vấn luật",
+    "task1_mapping": "Tư vấn luật trên website",
+    "status": "planned",
+    "required_common_fields": [
+      "record_id",
+      "source_name",
+      "source_type",
+      "source_url",
+      "title",
+      "content_text",
+      "parse_status",
+      "content_access_status"
+    ],
+    "required_source_fields": [
+      "published_date",
+      "category",
+      "author"
+    ],
+    "notes": "Planned source type for legal advisory/consulting articles."
+  }
+}

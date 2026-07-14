@@ -1,0 +1,7 @@
+beautifulsoup4
+lxml
+pandas
+pytest
+requests
+urllib3
+EOF
